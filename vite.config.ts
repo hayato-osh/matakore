@@ -86,7 +86,7 @@ export default defineConfig({
     ...(useHttps ? [basicSsl()] : []),
     // Worker（server/）を Vite の開発サーバの中で動かし、/api/* を同じオリジンで受ける。
     // ビルドでは dist/client（静的アセット）と dist/matakore（Worker + wrangler.json）に分けて出す。
-    cloudflare(),
+    cloudflare({ persistState: process.env.MATAKORE_STATE_DIR ? { path: process.env.MATAKORE_STATE_DIR } : true }),
     // Service Worker とマニフェストはクライアント側だけの話。Worker のビルドにまで混ぜない
     ...VitePWA({
       registerType: 'autoUpdate',
