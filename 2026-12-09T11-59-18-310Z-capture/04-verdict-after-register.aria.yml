@@ -1,0 +1,15 @@
+- main:
+  - button "戻る": ‹
+  - heading "検証用カレー 中辛" [level=1]
+  - paragraph: 食品 / その他
+  - text: 未 未評価 1 回購入 ／ 最終 2026-12-09（今日）
+  - button "買った"
+  - button "評価する"
+  - text: 4 999975 59083 7
+  - button "商品情報を編集"
+  - group: 購入履歴 1 件
+- navigation:
+  - button "スキャン"
+  - button "未評価 1"
+  - button "一覧"
+  - button "設定"

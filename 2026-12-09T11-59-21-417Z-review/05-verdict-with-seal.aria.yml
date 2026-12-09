@@ -1,0 +1,16 @@
+- main:
+  - button "戻る": ‹
+  - heading "検証用ごま油" [level=1]
+  - paragraph: 食品 / その他
+  - text: ○ また買う 購入記録なし
+  - paragraph: 「香りが強い。炒め物向き」
+  - text: 常備 中華
+  - button "買った"
+  - button "評価を変える"
+  - text: 4 999975 62144 9
+  - button "商品情報を編集"
+- navigation:
+  - button "スキャン"
+  - button "未評価"
+  - button "一覧"
+  - button "設定"

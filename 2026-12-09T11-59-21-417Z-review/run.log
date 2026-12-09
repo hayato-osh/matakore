@@ -1,0 +1,14 @@
+2026-12-09T11:59:22.046Z journey ./.claude/skills/verify-matakore/journeys/review.mjs against http://127.0.0.1:57188 (commit 339d0e5)
+2026-12-09T11:59:22.144Z step: スキャン → 登録だけ（評価はまだ付けない）
+2026-12-09T11:59:22.552Z step: 未評価タブに並ぶ
+2026-12-09T11:59:23.103Z screenshot 01-queue-has-item.png
+2026-12-09T11:59:23.103Z step: メモとタグを書いて「また買う」を押す
+2026-12-09T11:59:23.435Z screenshot 02-review-filled.png
+2026-12-09T11:59:23.972Z screenshot 03-queue-after-review.png
+2026-12-09T11:59:23.972Z step: IndexedDB の評価
+2026-12-09T11:59:23.975Z ok: review intent = yes
+2026-12-09T11:59:23.976Z ok: memo/tags = {"jan":"4999975621449","intent":"yes","memo":"香りが強い。炒め物向き","tags":["常備","中華"],"updatedAt":1796817563602,"history":[{"intent":"yes","at":1796817563602}]}
+2026-12-09T11:59:23.976Z step: 同じ JAN を開くと判定に「また買う」の印とメモ
+2026-12-09T11:59:25.404Z screenshot 04-verdict-with-seal.png
+2026-12-09T11:59:25.412Z aria 05-verdict-with-seal.aria.yml
+2026-12-09T11:59:25.530Z RESULT PASS evidence=./.verify/runs/2026-12-09T11-59-21-417Z-review

@@ -1,0 +1,76 @@
+up http://127.0.0.1:57188 pid=23528 state=./.verify/state/2026-12-09T11-59-13-203Z
+ok   instance file: ./.verify/instance.json
+ok   process alive: pid 23528
+ok   port owned by us: port 57188 listeners=[23528]
+ok   same commit as launch: launched 339d0e5, HEAD 339d0e5 (restart after switching commits)
+ok   /api/health ok: {"ok":true,"sources":["off"]}
+ok   PWA served: http://127.0.0.1:57188
+2026-12-09T11:59:18.977Z journey ./.claude/skills/verify-matakore/journeys/capture.mjs against http://127.0.0.1:57188 (commit 339d0e5)
+2026-12-09T11:59:19.083Z step: チェックディジット違いは弾かれる
+2026-12-09T11:59:19.377Z screenshot 01-scan-invalid-jan.png
+2026-12-09T11:59:19.377Z step: 未知の JAN を開くと登録画面
+2026-12-09T11:59:19.681Z screenshot 02-register-lookup-settled.png
+2026-12-09T11:59:19.681Z step: 商品名を入れて「登録して購入を記録」
+2026-12-09T11:59:20.241Z screenshot 03-verdict-after-register.png
+2026-12-09T11:59:20.248Z aria 04-verdict-after-register.aria.yml
+2026-12-09T11:59:20.248Z step: 判定画面で「買った」
+2026-12-09T11:59:20.661Z screenshot 05-verdict-bought-again.png
+2026-12-09T11:59:20.661Z step: IndexedDB にその JAN の商品と購入2件
+2026-12-09T11:59:20.665Z ok: product 4999975590837 = {"jan":"4999975590837","name":"検証用カレー 中辛","categoryId":"食品/その他","source":"manual","fetchedAt":1796817559865}
+2026-12-09T11:59:20.665Z ok: purchases for 4999975590837 = 2
+2026-12-09T11:59:20.665Z step: スキャンタブから同じ JAN を開くと判定に直行
+2026-12-09T11:59:21.260Z screenshot 06-rescan-goes-to-verdict.png
+2026-12-09T11:59:21.361Z RESULT PASS evidence=./.verify/runs/2026-12-09T11-59-18-310Z-capture
+2026-12-09T11:59:22.046Z journey ./.claude/skills/verify-matakore/journeys/review.mjs against http://127.0.0.1:57188 (commit 339d0e5)
+2026-12-09T11:59:22.144Z step: スキャン → 登録だけ（評価はまだ付けない）
+2026-12-09T11:59:22.552Z step: 未評価タブに並ぶ
+2026-12-09T11:59:23.103Z screenshot 01-queue-has-item.png
+2026-12-09T11:59:23.103Z step: メモとタグを書いて「また買う」を押す
+2026-12-09T11:59:23.435Z screenshot 02-review-filled.png
+2026-12-09T11:59:23.972Z screenshot 03-queue-after-review.png
+2026-12-09T11:59:23.972Z step: IndexedDB の評価
+2026-12-09T11:59:23.975Z ok: review intent = yes
+2026-12-09T11:59:23.976Z ok: memo/tags = {"jan":"4999975621449","intent":"yes","memo":"香りが強い。炒め物向き","tags":["常備","中華"],"updatedAt":1796817563602,"history":[{"intent":"yes","at":1796817563602}]}
+2026-12-09T11:59:23.976Z step: 同じ JAN を開くと判定に「また買う」の印とメモ
+2026-12-09T11:59:25.404Z screenshot 04-verdict-with-seal.png
+2026-12-09T11:59:25.412Z aria 05-verdict-with-seal.aria.yml
+2026-12-09T11:59:25.530Z RESULT PASS evidence=./.verify/runs/2026-12-09T11-59-21-417Z-review
+2026-12-09T11:59:26.155Z journey ./.claude/skills/verify-matakore/journeys/list.mjs against http://127.0.0.1:57188 (commit 339d0e5)
+2026-12-09T11:59:26.239Z step: スキャン → 登録だけ
+2026-12-09T11:59:26.496Z step: 一覧で JAN を検索すると1件だけ
+2026-12-09T11:59:26.897Z screenshot 01-list-search-jan.png
+2026-12-09T11:59:26.897Z step: 無い語では「該当なし。」
+2026-12-09T11:59:26.903Z ok: no row for a miss
+2026-12-09T11:59:27.237Z screenshot 02-list-search-miss.png
+2026-12-09T11:59:27.237Z step: 商品名で検索して行から判定へ
+2026-12-09T11:59:27.594Z screenshot 03-list-to-verdict.png
+2026-12-09T11:59:27.663Z RESULT PASS evidence=./.verify/runs/2026-12-09T11-59-25-582Z-list
+2026-12-09T11:59:28.249Z journey ./.claude/skills/verify-matakore/journeys/sync.mjs against http://127.0.0.1:57188 (commit 339d0e5)
+2026-12-09T11:59:28.337Z step: スキャン → 登録して購入を記録
+2026-12-09T11:59:29.319Z step: 設定 → 今すぐ同期
+2026-12-09T11:59:30.649Z screenshot 01-settings-synced.png
+2026-12-09T11:59:30.649Z step: D1 の控え（/api/backup）にその JAN の商品と購入がある
+2026-12-09T11:59:30.665Z saved backup.json
+2026-12-09T11:59:30.665Z ok: /api/backup status 200
+2026-12-09T11:59:30.665Z ok: backup has product 4999975683379
+2026-12-09T11:59:30.665Z ok: backup has purchase for 4999975683379
+2026-12-09T11:59:30.720Z RESULT PASS evidence=./.verify/runs/2026-12-09T11-59-27-714Z-sync
+2026-12-09T11:59:31.301Z journey ./.claude/skills/verify-matakore/journeys/list.mjs against http://127.0.0.1:57188 (commit 339d0e5)
+2026-12-09T11:59:31.401Z step: スキャン → 登録だけ
+2026-12-09T11:59:32.313Z step: 一覧で JAN を検索すると1件だけ
+2026-12-09T11:59:32.794Z screenshot 01-list-search-jan.png
+2026-12-09T11:59:32.794Z step: 無い語では「該当なし。」
+2026-12-09T11:59:32.801Z ok: no row for a miss
+2026-12-09T11:59:33.082Z screenshot 02-list-search-miss.png
+2026-12-09T11:59:33.082Z step: 商品名で検索して行から判定へ
+2026-12-09T11:59:33.649Z screenshot 03-list-to-verdict.png
+2026-12-09T11:59:33.702Z RESULT PASS evidence=./.verify/runs/2026-12-09T11-59-30-773Z-list
+down pid=23528; removed wrangler.jsonc, .dev.vars, ./.verify/state/2026-12-09T11-59-13-203Z; evidence kept in ./.verify/runs
+2026-12-09T11-59-18-310Z-capture
+2026-12-09T11-59-21-417Z-review
+2026-12-09T11-59-25-582Z-list
+2026-12-09T11-59-27-714Z-sync
+2026-12-09T11-59-30-773Z-list
+ls: .dev.vars: No such file or directory
+ls: wrangler.jsonc: No such file or directory
+no vite left
