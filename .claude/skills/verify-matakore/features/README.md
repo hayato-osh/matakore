@@ -30,4 +30,10 @@ This directory lists matakore's user-facing behaviors and the recipe that proves
 | [List](./list.md) | `journeys/list.mjs` | Search by JAN or name, empty result, open a row's verdict |
 | [Sync](./sync.md) | `journeys/sync.mjs` | `今すぐ同期` on the settings screen, pending count reaches 0, the row appears in the D1 copy |
 
-Not mapped yet, with no journey: export and import (file downloads), theme switching, deleting a product or review, and the two wipe buttons.
+Not mapped yet, with no journey:
+
+- On the register screen: the category suggestion (`分類の提案`, `これにする`, `違う`), the category picker, and the optional price and store (`価格・店舗を記録する（任意）`).
+- On the verdict screen: `商品情報を編集` (the register screen in edit mode, with `保存` and `この商品を削除`), the related lists `同カテゴリの記録` and `同メーカーの記録`, and the purchase history.
+- On the review screen: stars (`星をつける（任意）`) and deleting a review.
+- On the list screen: the filter chips.
+- On the settings screen: export and import (file downloads), theme switching, `接続を確認`, `更新を確認`, and the two wipe buttons.

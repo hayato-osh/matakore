@@ -12,7 +12,7 @@ Every write to products, purchases, reviews, or categories is queued and sent to
 ## How to get to it (user POV)
 
 - Open the `設定` tab and go to the `同期` section.
-- Sync also runs in the background after a write, when the app opens, and when the network returns.
+- Sync also runs in the background after a write, when the app opens, when the app returns to the foreground, and when the network returns.
 
 ## Driving it with verify.mjs
 
