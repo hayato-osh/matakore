@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@fontsource/dm-mono':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/zen-kaku-gothic-new':
         specifier: ^5.3.0
-        version: 5.3.1
+        version: 5.3.2
       dexie:
         specifier: ^4.0.11
         version: 4.4.7
@@ -798,11 +798,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/dm-mono@5.3.0':
-    resolution: {integrity: sha512-OINjI8C1S/wpchhQxl7njZdMn4+hnDCpQ4YtvvOpKNARo+0J8O1x1IcrChxNjHOhfVv1by8C/FQoy3hXK+C1Ug==}
+  '@fontsource/dm-mono@5.3.1':
+    resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
 
-  '@fontsource/zen-kaku-gothic-new@5.3.1':
-    resolution: {integrity: sha512-L69mE6bkzeVK3UdTenxOmCIWvTwMxohJRNm1dAj+W+UiCULQ91b7M77ENVw+pjGmFL6zKPFYFeH3g8x2ugAJNw==}
+  '@fontsource/zen-kaku-gothic-new@5.3.2':
+    resolution: {integrity: sha512-D4UUDvElaDcuuMmVooVkwfYOOsEl56T/W2DG7hj0YhM8telEXJVULVIzAg3ZEMkTHfN4QOVEvfrn47GOeSsmpQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3519,9 +3519,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@fontsource/dm-mono@5.3.0': {}
+  '@fontsource/dm-mono@5.3.1': {}
 
-  '@fontsource/zen-kaku-gothic-new@5.3.1': {}
+  '@fontsource/zen-kaku-gothic-new@5.3.2': {}
 
   '@img/colour@1.1.0': {}
 
