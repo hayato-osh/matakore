@@ -1,0 +1,10 @@
+2026-12-28T01:10:20.554Z journey ./.claude/skills/verify-matakore/journeys/list.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:20.638Z step: スキャン → 登録だけ
+2026-12-28T01:10:21.179Z step: 一覧で JAN を検索すると1件だけ
+2026-12-28T01:10:21.809Z screenshot 01-list-search-jan.png
+2026-12-28T01:10:21.809Z step: 無い語では「該当なし。」
+2026-12-28T01:10:21.816Z ok: no row for a miss
+2026-12-28T01:10:22.021Z screenshot 02-list-search-miss.png
+2026-12-28T01:10:22.021Z step: 商品名で検索して行から判定へ
+2026-12-28T01:10:22.413Z screenshot 03-list-to-verdict.png
+2026-12-28T01:10:22.469Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-20-033Z-list

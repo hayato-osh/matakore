@@ -1,0 +1,10 @@
+2026-12-28T01:10:23.047Z journey ./.claude/skills/verify-matakore/journeys/sync.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:23.129Z step: スキャン → 登録して購入を記録
+2026-12-28T01:10:23.915Z step: 設定 → 今すぐ同期
+2026-12-28T01:10:25.050Z screenshot 01-settings-synced.png
+2026-12-28T01:10:25.050Z step: D1 の控え（/api/backup）にその JAN の商品と購入がある
+2026-12-28T01:10:25.066Z saved backup.json
+2026-12-28T01:10:25.066Z ok: /api/backup status 200
+2026-12-28T01:10:25.067Z ok: backup has product 4999902231291
+2026-12-28T01:10:25.067Z ok: backup has purchase for 4999902231291
+2026-12-28T01:10:25.136Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-22-521Z-sync

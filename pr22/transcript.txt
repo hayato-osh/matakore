@@ -1,0 +1,246 @@
+$ git checkout --detach origin/renovate/npm-vite-vulnerability
+HEAD is now at d2e4cb3 Update dependency vite to v8.3.7 [SECURITY]
+[exit 0]
+d2e4cb31b0d34720a330c382e35c4f88e9c713f6
+$ pnpm install --frozen-lockfile
+? Verifying lockfile against supply-chain policies (538 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +410
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: ~/Library/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 410, reused 405, downloaded 5, added 121
+✓ Lockfile passes supply-chain policies (538 entries in 1.2s)
+Progress: resolved 410, reused 405, downloaded 5, added 410, done
+
+dependencies:
++ @fontsource/dm-mono 5.3.0
++ @fontsource/zen-kaku-gothic-new 5.3.1
++ dexie 4.4.7
++ dexie-react-hooks 1.1.7
++ hono 4.13.16
++ react 19.2.8
++ react-dom 19.2.8
++ workbox-window 7.4.1
++ zxing-wasm 2.2.4
+
+devDependencies:
++ @cloudflare/vite-plugin 1.54.5
++ @types/node 24.19.2
++ @types/react 19.2.18
++ @types/react-dom 19.2.7
++ @vitejs/plugin-basic-ssl 2.3.0
++ @vitejs/plugin-react 6.1.2
++ fake-indexeddb 6.2.8
++ oxlint 1.93.0
++ typescript 6.0.3
++ vite 8.3.7
++ vite-plugin-pwa 1.3.0
++ vitest 5.0.5
++ wrangler 4.129.1
+
+Done in 2.4s using pnpm v11.28.12
+[exit 0]
+$ pnpm exec vite --version
+vite/8.3.7 darwin-arm64 node-v24.24.0
+[exit 0]
+$ pnpm ls hono vite --depth 0
+Legend: production dependency, optional only, dev only
+
+matakore@0.1.0 . (PRIVATE)
+│
+│   dependencies:
+├── hono@4.13.16
+│
+│   devDependencies:
+└── vite@8.3.7
+
+2 packages
+[exit 0]
+$ pnpm lint
+$ oxlint
+[exit 0]
+$ pnpm typecheck
+$ tsc -b --noEmit
+[exit 0]
+$ pnpm test
+$ vitest run
+Using secrets defined in .dev.vars
+
+ RUN  v5.0.5 .
+
+
+ Test Files  9 passed (9)
+      Tests  125 passed (125)
+   Start at  10:10:00
+   Duration  661ms (transform 59%, tests 26%, import 13%, worker 2%)
+
+[exit 0]
+$ pnpm types
+$ wrangler types --strict-vars false
+
+ ⛅️ wrangler 4.129.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Generating project types...
+
+interface __BaseEnv_Env {
+	DB: D1Database;
+	OFF_USER_AGENT: string;
+	ACCESS_TEAM_DOMAIN: string;
+	ACCESS_AUD: string;
+	DEV_NO_AUTH: string;
+	YAHOO_APP_ID: string;
+	RAKUTEN_APP_ID: string;
+}
+declare namespace Cloudflare {
+	interface GlobalProps {
+		mainModule: typeof import("./server/index");
+	}
+	interface Env extends __BaseEnv_Env {}
+}
+interface Env extends __BaseEnv_Env {}
+type StringifyValues<EnvType extends Record<string, unknown>> = {
+	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
+};
+declare namespace NodeJS {
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "OFF_USER_AGENT" | "ACCESS_TEAM_DOMAIN" | "ACCESS_AUD" | "DEV_NO_AUTH" | "YAHOO_APP_ID" | "RAKUTEN_APP_ID">> {}
+}
+
+Generating runtime types...
+
+Runtime types generated.
+
+
+✨ Types written to worker-configuration.d.ts
+
+📖 Read about runtime types
+https://developers.cloudflare.com/workers/languages/typescript/#generate-types
+📣 Remember to rerun 'wrangler types' after you change your wrangler.jsonc file.
+
+[exit 0]
+$ git diff --exit-code -- worker-configuration.d.ts
+[exit 0]
+$ pnpm build
+$ tsc -b && vite build
+vite v8.3.7 building matakore environment for production...
+transforming...
+✓ 52 modules transformed.
+rendering chunks...
+Using secrets defined in .dev.vars
+computing gzip size...
+dist/matakore/.dev.vars              0.05 kB
+dist/matakore/.vite/manifest.json    0.15 kB │ gzip:  0.11 kB
+dist/matakore/wrangler.json          1.77 kB │ gzip:  0.89 kB
+dist/matakore/index.js             102.92 kB │ gzip: 30.36 kB
+
+✓ built in 25ms
+vite v8.3.7 building client environment for production...
+transforming...
+✓ 96 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/.assetsignore                                                      0.02 kB
+dist/client/manifest.webmanifest                                               0.53 kB
+dist/client/_headers                                                           0.71 kB
+dist/client/index.html                                                         1.20 kB │ gzip:   0.67 kB
+dist/client/assets/zen-kaku-gothic-new-latin-700-normal-Dgv0FPyh.woff2         9.68 kB
+dist/client/assets/zen-kaku-gothic-new-latin-400-normal-BEdayliK.woff2         9.75 kB
+dist/client/assets/dm-mono-latin-400-normal--0xN8mdc.woff                     11.21 kB
+dist/client/assets/zen-kaku-gothic-new-latin-700-normal-zPVyND5l.woff         12.44 kB
+dist/client/assets/zen-kaku-gothic-new-latin-400-normal-CPSmNJAU.woff         12.54 kB
+dist/client/assets/dm-mono-latin-400-normal-4GdczIuU.woff2                    14.82 kB
+dist/client/assets/zxing_reader-EOacYbLr.wasm                                940.93 kB │ gzip: 405.15 kB
+dist/client/assets/zen-kaku-gothic-new-japanese-400-normal-CQIKlIYt.woff2    966.33 kB
+dist/client/assets/zen-kaku-gothic-new-japanese-700-normal-cK9DHEuw.woff2    995.25 kB
+dist/client/assets/zen-kaku-gothic-new-japanese-400-normal-B3DNVpWR.woff   1,281.99 kB
+dist/client/assets/zen-kaku-gothic-new-japanese-700-normal-CFB9h1Q4.woff   1,292.44 kB
+dist/client/assets/index-L54mJKFI.css                                         17.64 kB │ gzip:   4.96 kB
+dist/client/assets/workbox-window.prod.es5-Bd17z0YL.js                         5.65 kB │ gzip:   2.20 kB
+dist/client/assets/reader-vm29VTt4.js                                         32.41 kB │ gzip:  11.55 kB
+dist/client/assets/index-DNKiDy0D.js                                         356.85 kB │ gzip: 116.11 kB
+
+✓ built in 293ms
+
+PWA v1.3.0
+mode      generateSW
+precache  20 entries (3276.63 KiB)
+files generated
+  dist/client/sw.js
+  dist/client/workbox-9c191d2f.js
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs up
+up http://127.0.0.1:64307 pid=3444 state=./.verify/state/2026-12-28T01-10-06-652Z
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs doctor
+ok   instance file: ./.verify/instance.json
+ok   process alive: pid 3444
+ok   port owned by us: port 64307 listeners=[3444]
+ok   same commit as launch: launched d2e4cb3, HEAD d2e4cb3 (restart after switching commits)
+ok   /api/health ok: {"ok":true,"sources":["off"]}
+ok   PWA served: http://127.0.0.1:64307
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs run .claude/skills/verify-matakore/journeys/capture.mjs
+2026-12-28T01:10:10.212Z journey ./.claude/skills/verify-matakore/journeys/capture.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:10.318Z step: チェックディジット違いは弾かれる
+2026-12-28T01:10:11.487Z screenshot 01-scan-invalid-jan.png
+2026-12-28T01:10:11.487Z step: 未知の JAN を開くと登録画面
+2026-12-28T01:10:13.363Z screenshot 02-register-lookup-settled.png
+2026-12-28T01:10:13.363Z step: 商品名を入れて「登録して購入を記録」
+2026-12-28T01:10:13.956Z screenshot 03-verdict-after-register.png
+2026-12-28T01:10:13.964Z aria 04-verdict-after-register.aria.yml
+2026-12-28T01:10:13.964Z step: 判定画面で「買った」
+2026-12-28T01:10:14.729Z screenshot 05-verdict-bought-again.png
+2026-12-28T01:10:14.729Z step: IndexedDB にその JAN の商品と購入2件
+2026-12-28T01:10:14.734Z ok: product 4999902103185 = {"jan":"4999902103185","name":"検証用カレー 中辛","categoryId":"食品/その他","source":"manual","fetchedAt":1798420213551}
+2026-12-28T01:10:14.734Z ok: purchases for 4999902103185 = 2
+2026-12-28T01:10:14.734Z step: スキャンタブから同じ JAN を開くと判定に直行
+2026-12-28T01:10:15.907Z screenshot 06-rescan-goes-to-verdict.png
+2026-12-28T01:10:15.968Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-09-647Z-capture
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs run .claude/skills/verify-matakore/journeys/review.mjs
+2026-12-28T01:10:16.516Z journey ./.claude/skills/verify-matakore/journeys/review.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:16.605Z step: スキャン → 登録だけ（評価はまだ付けない）
+2026-12-28T01:10:17.000Z step: 未評価タブに並ぶ
+2026-12-28T01:10:17.583Z screenshot 01-queue-has-item.png
+2026-12-28T01:10:17.583Z step: メモとタグを書いて「また買う」を押す
+2026-12-28T01:10:17.867Z screenshot 02-review-filled.png
+2026-12-28T01:10:18.226Z screenshot 03-queue-after-review.png
+2026-12-28T01:10:18.227Z step: IndexedDB の評価
+2026-12-28T01:10:18.230Z ok: review intent = yes
+2026-12-28T01:10:18.230Z ok: memo/tags = {"jan":"4999902166050","intent":"yes","memo":"香りが強い。炒め物向き","tags":["常備","中華"],"updatedAt":1798420218049,"history":[{"intent":"yes","at":1798420218049}]}
+2026-12-28T01:10:18.230Z step: 同じ JAN を開くと判定に「また買う」の印とメモ
+2026-12-28T01:10:19.886Z screenshot 04-verdict-with-seal.png
+2026-12-28T01:10:19.893Z aria 05-verdict-with-seal.aria.yml
+2026-12-28T01:10:19.976Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-16-022Z-review
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs run .claude/skills/verify-matakore/journeys/list.mjs
+2026-12-28T01:10:20.554Z journey ./.claude/skills/verify-matakore/journeys/list.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:20.638Z step: スキャン → 登録だけ
+2026-12-28T01:10:21.179Z step: 一覧で JAN を検索すると1件だけ
+2026-12-28T01:10:21.809Z screenshot 01-list-search-jan.png
+2026-12-28T01:10:21.809Z step: 無い語では「該当なし。」
+2026-12-28T01:10:21.816Z ok: no row for a miss
+2026-12-28T01:10:22.021Z screenshot 02-list-search-miss.png
+2026-12-28T01:10:22.021Z step: 商品名で検索して行から判定へ
+2026-12-28T01:10:22.413Z screenshot 03-list-to-verdict.png
+2026-12-28T01:10:22.469Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-20-033Z-list
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs run .claude/skills/verify-matakore/journeys/sync.mjs
+2026-12-28T01:10:23.047Z journey ./.claude/skills/verify-matakore/journeys/sync.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:23.129Z step: スキャン → 登録して購入を記録
+2026-12-28T01:10:23.915Z step: 設定 → 今すぐ同期
+2026-12-28T01:10:25.050Z screenshot 01-settings-synced.png
+2026-12-28T01:10:25.050Z step: D1 の控え（/api/backup）にその JAN の商品と購入がある
+2026-12-28T01:10:25.066Z saved backup.json
+2026-12-28T01:10:25.066Z ok: /api/backup status 200
+2026-12-28T01:10:25.067Z ok: backup has product 4999902231291
+2026-12-28T01:10:25.067Z ok: backup has purchase for 4999902231291
+2026-12-28T01:10:25.136Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-22-521Z-sync
+[exit 0]
+$ node .claude/skills/verify-matakore/scripts/verify.mjs down
+down pid=3444; removed wrangler.jsonc, .dev.vars, ./.verify/state/2026-12-28T01-10-06-652Z; evidence kept in ./.verify/runs
+[exit 0]
+$ git status --short
+[exit 0]

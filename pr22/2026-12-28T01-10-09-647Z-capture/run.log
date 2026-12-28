@@ -1,0 +1,16 @@
+2026-12-28T01:10:10.212Z journey ./.claude/skills/verify-matakore/journeys/capture.mjs against http://127.0.0.1:64307 (commit d2e4cb3)
+2026-12-28T01:10:10.318Z step: チェックディジット違いは弾かれる
+2026-12-28T01:10:11.487Z screenshot 01-scan-invalid-jan.png
+2026-12-28T01:10:11.487Z step: 未知の JAN を開くと登録画面
+2026-12-28T01:10:13.363Z screenshot 02-register-lookup-settled.png
+2026-12-28T01:10:13.363Z step: 商品名を入れて「登録して購入を記録」
+2026-12-28T01:10:13.956Z screenshot 03-verdict-after-register.png
+2026-12-28T01:10:13.964Z aria 04-verdict-after-register.aria.yml
+2026-12-28T01:10:13.964Z step: 判定画面で「買った」
+2026-12-28T01:10:14.729Z screenshot 05-verdict-bought-again.png
+2026-12-28T01:10:14.729Z step: IndexedDB にその JAN の商品と購入2件
+2026-12-28T01:10:14.734Z ok: product 4999902103185 = {"jan":"4999902103185","name":"検証用カレー 中辛","categoryId":"食品/その他","source":"manual","fetchedAt":1798420213551}
+2026-12-28T01:10:14.734Z ok: purchases for 4999902103185 = 2
+2026-12-28T01:10:14.734Z step: スキャンタブから同じ JAN を開くと判定に直行
+2026-12-28T01:10:15.907Z screenshot 06-rescan-goes-to-verdict.png
+2026-12-28T01:10:15.968Z RESULT PASS evidence=./.verify/runs/2026-12-28T01-10-09-647Z-capture
